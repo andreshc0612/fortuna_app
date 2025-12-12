@@ -1,0 +1,33 @@
+<div class="container login-container">
+
+    <h2 class="text-center mb-4">Bienvenido</h2>
+
+    <div class="row mt-4">
+
+        <!-- LOGIN -->
+        <div class="col-md-6">
+            <h4>Login</h4>
+
+            <p class="legend">Si ya sos usuario, logueate para ver qué te dice tu fortuna.</p>
+
+            <input class="form-control mb-2" placeholder="Email" ng-model="loginData.email">
+            <input class="form-control mb-2" placeholder="Password" type="password" ng-model="loginData.password">
+
+            <button class="btn btn-login btn-block" ng-click="login()">Ingresar</button>
+        </div>
+
+        <!-- REGISTRO -->
+        <div class="col-md-6">
+            <h4>Registro</h4>
+
+            <p class="legend">Si es tu primera vez en esta página, registrate.</p>
+
+            <input class="form-control mb-2" placeholder="Nombre" ng-model="registerData.name">
+            <input class="form-control mb-2" placeholder="Email" ng-model="registerData.email">
+            <input class="form-control mb-2" placeholder="Password" type="password" ng-model="registerData.password">
+
+            <button class="btn btn-register btn-block" ng-click="register()">Registrar</button>
+        </div>
+    </div>
+</div>
+
