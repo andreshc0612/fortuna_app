@@ -1,14 +1,26 @@
-<div class="fortune-wrapper" ng-controller="FortuneController">
+<div class="container">
+    
+    <!-- Header con botón de volver -->
+    <header class="user-header">
+        <span>Tu mensaje de la fortuna</span>
+        <button ng-click="resetCookie()" class="btn-back">← Volver</button>
+    </header>
 
-    <div class="fortune-card">
+    <h1>🥠 Tu Fortuna</h1>
 
-        <img src="app/images/cookie-open.png" class="cookie-open">
-
-        <p class="fortune-text">{{ fortuneMessage }}</p>
-
-        <button class="cookie-btn" ng-click="resetCookie()">ABRE OTRA GALLETA</button>
-
+    <!-- Galleta abierta con animación -->
+    <div class="cookie-opened-container">
+        <img src="app/images/cookie-open.png" alt="Galleta abierta" class="cookie-opened-image">
     </div>
 
-</div>
+    <!-- Mensaje de la fortuna con animación -->
+    <div class="fortune-message-box">
+        <p class="fortune-message">{{fortuneMessage}}</p>
+    </div>
 
+    <!-- Botón para abrir otra galleta -->
+    <button ng-click="resetCookie()" class="btn-another">
+        🔄 Abrir Otra Galleta
+    </button>
+
+</div>

@@ -1,11 +1,30 @@
-<div class="home-wrapper">
-
-    <div class="cookie-wrapper">
-        <img src="app/images/cookie.png" class="cookie-img">
-        <div class="btn-container">
-            <button class="cookie-btn" ng-click="openCookie()">ABRE TU GALLETA</button>
+<div class="container">
+    
+    <!-- Header con nombre de usuario y botones -->
+    <header class="user-header">
+        <span>Hola, <strong>{{userName}}</strong></span>
+        <div class="user-actions">
+            <!-- Botón de Admin (solo si es admin) -->
+            <button ng-if="isAdmin" ng-click="goToAdmin()" class="btn-admin">
+                👑 Panel de Admin
+            </button>
+            <button ng-click="goToHistory()" class="btn-history">📜 Mi Historial</button>
+            <button ng-click="logout()" class="btn-logout-simple">Cerrar Sesión</button>
         </div>
+    </header>
+
+    <h1>🥠 Galleta de la Fortuna</h1>
+    <p class="subtitle">Haz clic en la galleta para descubrir tu mensaje</p>
+
+    <div class="cookie-container" 
+         ng-click="openCookie()" 
+         ng-if="!loading"
+         ng-class="{'cookie-cracking': isCracking}">
+        <img src="app/images/cookie.png" alt="Galleta cerrada" class="cookie-image">
+    </div>
+
+    <div ng-if="loading" class="loading">
+        <p>Abriendo tu galleta...</p>
     </div>
 
 </div>
-

@@ -1,33 +1,97 @@
-<div class="container login-container">
+<div class="auth-page">
 
-    <h2 class="text-center mb-4">Bienvenido</h2>
+    <div class="auth-container">
 
-    <div class="row mt-4">
-
-        <!-- LOGIN -->
-        <div class="col-md-6">
-            <h4>Login</h4>
-
-            <p class="legend">Si ya sos usuario, logueate para ver qué te dice tu fortuna.</p>
-
-            <input class="form-control mb-2" placeholder="Email" ng-model="loginData.email">
-            <input class="form-control mb-2" placeholder="Password" type="password" ng-model="loginData.password">
-
-            <button class="btn btn-login btn-block" ng-click="login()">Ingresar</button>
+        <!-- Header -->
+        <div class="auth-header">
+            <h1>🥠 Galleta de la Fortuna</h1>
+            <p>Descubre tu destino</p>
         </div>
 
-        <!-- REGISTRO -->
-        <div class="col-md-6">
-            <h4>Registro</h4>
-
-            <p class="legend">Si es tu primera vez en esta página, registrate.</p>
-
-            <input class="form-control mb-2" placeholder="Nombre" ng-model="registerData.name">
-            <input class="form-control mb-2" placeholder="Email" ng-model="registerData.email">
-            <input class="form-control mb-2" placeholder="Password" type="password" ng-model="registerData.password">
-
-            <button class="btn btn-register btn-block" ng-click="register()">Registrar</button>
+        <!-- Tabs para cambiar entre Login y Registro -->
+        <div class="auth-tabs">
+            <button ng-click="showLogin = true" ng-class="{'active': showLogin}" class="tab-button">
+                Iniciar Sesión
+            </button>
+            <button ng-click="showLogin = false" ng-class="{'active': !showLogin}" class="tab-button">
+                Registrarse
+            </button>
         </div>
+
+        <!-- FORMULARIO DE LOGIN -->
+        <form ng-if="showLogin" ng-submit="login()" class="auth-form">
+
+            <div class="form-group">
+                <label for="login-email">
+                    <span class="label-icon">📧</span>
+                    Correo Electrónico
+                </label>
+                <input type="email" id="login-email" ng-model="loginData.email" placeholder="tu@email.com" required>
+            </div>
+
+            <div class="form-group">
+                <label for="login-password">
+                    <span class="label-icon">🔒</span>
+                    Contraseña
+                </label>
+                <input type="password" id="login-password" ng-model="loginData.password" placeholder="••••••••"
+                    required>
+            </div>
+
+            <button type="submit" class="btn-submit">
+                Ingresar
+            </button>
+
+            <!-- Usuarios de prueba -->
+            <div class="test-users">
+                <p class="test-users-title">👤 Usuarios de prueba:</p>
+                <div class="test-user-list">
+                    <div class="test-user-item">
+                        <strong>Admin:</strong> admin@fortuna.com / admin123
+                    </div>
+                    <div class="test-user-item">
+                        <strong>Usuario:</strong> usuario@fortuna.com / user123
+                    </div>
+                </div>
+            </div>
+
+        </form>
+
+        <!-- FORMULARIO DE REGISTRO -->
+        <form ng-if="!showLogin" ng-submit="register()" class="auth-form">
+
+            <div class="form-group">
+                <label for="register-name">
+                    <span class="label-icon">👤</span>
+                    Nombre
+                </label>
+                <input type="text" id="register-name" ng-model="registerData.name" placeholder="Tu nombre" required>
+            </div>
+
+            <div class="form-group">
+                <label for="register-email">
+                    <span class="label-icon">📧</span>
+                    Correo Electrónico
+                </label>
+                <input type="email" id="register-email" ng-model="registerData.email" placeholder="tu@email.com"
+                    required>
+            </div>
+
+            <div class="form-group">
+                <label for="register-password">
+                    <span class="label-icon">🔒</span>
+                    Contraseña
+                </label>
+                <input type="password" id="register-password" ng-model="registerData.password"
+                    placeholder="Mínimo 6 caracteres" minlength="6" required>
+            </div>
+
+            <button type="submit" class="btn-submit">
+                Crear Cuenta
+            </button>
+
+        </form>
+
     </div>
-</div>
 
+</div>

@@ -1,0 +1,87 @@
+<div class="container">
+    
+    <!-- Header -->
+    <header class="user-header">
+        <span>Hola, <strong>{{userName}}</strong></span>
+        <div class="user-actions">
+            <button ng-click="goToHome()" class="btn-back">← Volver</button>
+            <button ng-click="logout()" class="btn-logout-simple">Cerrar Sesión</button>
+        </div>
+    </header>
+
+    <h1>📜 Mi Historial de Fortunas</h1>
+    <p class="subtitle">Todos los mensajes que has recibido</p>
+
+    <!-- Estadísticas personales -->
+    <div class="user-stats" ng-if="totalRecords > 0">
+        <div class="user-stat-card">
+            <h3>{{totalRecords || 0}}</h3>
+            <p>Galletas Abiertas</p>
+        </div>
+        <div class="user-stat-card">
+            <h3>{{currentPage}}/{{lastPage}}</h3>
+            <p>Página Actual</p>
+        </div>
+    </div>
+
+    <!-- Información de paginación -->
+    <div class="pagination-info" ng-if="userHistory.length > 0">
+        <p>Mostrando galletas {{(currentPage - 1) * perPage + 1}} - {{Math.min(currentPage * perPage, totalRecords)}} de {{totalRecords}}</p>
+    </div>
+
+    <!-- Lista de historial -->
+    <div class="history-list" ng-if="userHistory.length > 0">
+        <div ng-repeat="item in userHistory" class="history-item">
+            <div class="history-number">{{(currentPage - 1) * perPage + $index + 1}}</div>
+            <div class="history-content">
+                <p class="history-fortune">{{item.fortune.message}}</p>
+                <span class="history-date">{{item.shown_at | date:'dd/MM/yyyy HH:mm'}}</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Controles de paginación -->
+    <div ng-if="userHistory.length > 0 && lastPage > 1" class="pagination-controls">
+        <button ng-click="prevPage()" 
+                ng-disabled="currentPage === 1"
+                class="btn-pagination">
+            ◀ Anterior
+        </button>
+        
+        <button ng-if="currentPage > 3" 
+                ng-click="goToPage(1)"
+                class="btn-page-number">
+            1
+        </button>
+        
+        <span ng-if="currentPage > 3" class="pagination-dots">...</span>
+        
+        <button ng-repeat="page in getPageNumbers()" 
+                ng-click="goToPage(page)"
+                ng-class="{'active': page === currentPage}"
+                class="btn-page-number">
+            {{page}}
+        </button>
+        
+        <span ng-if="currentPage < lastPage - 2" class="pagination-dots">...</span>
+        
+        <button ng-if="currentPage < lastPage - 2" 
+                ng-click="goToPage(lastPage)"
+                class="btn-page-number">
+            {{lastPage}}
+        </button>
+        
+        <button ng-click="nextPage()" 
+                ng-disabled="currentPage === lastPage"
+                class="btn-pagination">
+            Siguiente ▶
+        </button>
+    </div>
+
+    <!-- Mensaje si no hay historial -->
+    <div ng-if="userHistory.length === 0 && totalRecords === 0" class="no-history">
+        <p>📭 Aún no has abierto ninguna galleta</p>
+        <button ng-click="goToHome()" class="btn-primary">Abrir mi primera galleta</button>
+    </div>
+
+</div>

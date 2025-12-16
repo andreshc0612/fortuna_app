@@ -1,25 +1,60 @@
 <!DOCTYPE html>
-<html lang="es" ng-app="fortunaApp">
+<html ng-app="fortunaApp">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Galleta de la Fortuna</title>
-    <link rel="icon" href="favicon.ico" type="image/x-icon"> 
     <link rel="stylesheet" href="app/css/styles.css">
+</head>
+<body>
 
-    <link rel="stylesheet"
-          href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css">
+    <div ng-view></div>
+
+    <!-- Directiva de Notificaciones -->
+    <div ng-controller="NotificationController" class="notifications-container">
+        <div ng-repeat="notification in notifications" 
+             class="notification notification-{{notification.type}}"
+             ng-class="{'notification-enter': true}">
+            <span class="notification-icon">
+                <span ng-if="notification.type === 'success'">✅</span>
+                <span ng-if="notification.type === 'error'">❌</span>
+                <span ng-if="notification.type === 'warning'">⚠️</span>
+                <span ng-if="notification.type === 'info'">ℹ️</span>
+            </span>
+            <span class="notification-message">{{notification.message}}</span>
+            <button class="notification-close" ng-click="removeNotification(notification.id)">✖</button>
+        </div>
+    </div>
+
+    <!-- Modal de Confirmación -->
+    <div ng-controller="ConfirmController" 
+         class="confirm-overlay" 
+         ng-show="getConfirmModal() && getConfirmModal().visible"
+         ng-click="cancel()">
+        <div class="confirm-modal" ng-click="$event.stopPropagation()">
+            <div class="confirm-header">
+                <span class="confirm-icon">⚠️</span>
+                <h3>Confirmación</h3>
+            </div>
+            <div class="confirm-body">
+                <p>{{getConfirmModal().message}}</p>
+            </div>
+            <div class="confirm-footer">
+                <button class="btn-confirm-cancel" ng-click="cancel()">Cancelar</button>
+                <button class="btn-confirm-ok" ng-click="confirm()">Confirmar</button>
+            </div>
+        </div>
+    </div>
 
     <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
     <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular-route.min.js"></script>
-
     <script src="app/app.js"></script>
     <script src="app/services/fortuneService.js"></script>
+    <script src="app/services/notificationService.js"></script>
+    <script src="app/services/confirmService.js"></script>
     <script src="app/controllers/authController.js"></script>
     <script src="app/controllers/fortuneController.js"></script>
-</head>
+    <script src="app/controllers/adminController.js"></script>
 
-<body>
-    <div ng-view></div>
 </body>
 </html>
-

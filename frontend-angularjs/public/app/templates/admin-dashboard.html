@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<div class="admin-container">
+    
+    <!-- Header del Admin -->
+    <header class="admin-header">
+        <h1>🎯 Panel de Administración</h1>
+        <div class="admin-user-info">
+            <span>Bienvenido, <strong>{{userName}}</strong></span>
+            <button ng-click="goToHome()" class="btn-back">← Volver</button>
+            <button ng-click="logout()" class="btn-logout">Cerrar Sesión</button>
+        </div>
+    </header>
+
+    <!-- Navegación del Admin -->
+<nav class="admin-nav">
+    <button ng-click="changeView('dashboard')" 
+            ng-class="{'active': currentView === 'dashboard'}">
+        📊 Estadísticas
+    </button>
+    <button ng-click="changeView('fortunes')" 
+            ng-class="{'active': currentView === 'fortunes'}">
+        📝 Gestionar Mensajes
+    </button>
+    <button ng-click="changeView('users')" 
+            ng-class="{'active': currentView === 'users'}">
+        👥 Usuarios
+    </button>
+    <button ng-click="changeView('history')" 
+            ng-class="{'active': currentView === 'history'}">
+        📜 Historial Global
+    </button>
+</nav>
+    </nav>
+
+    <!-- Contenido según la vista actual -->
+    <main class="admin-content">
+
+        <!-- VISTA: ESTADÍSTICAS -->
+        <div ng-if="currentView === 'dashboard'" class="dashboard-view">
+            <h2>📊 Estadísticas Generales</h2>
+            
+            <div class="stats-cards">
+                <div class="stat-card">
+                    <h3>{{stats.total_shown || 0}}</h3>
+                    <p>Mensajes Mostrados</p>
+                </div>
+                <div class="stat-card">
+                    <h3>{{stats.total_users || 0}}</h3>
+                    <p>Usuarios Registrados</p>
+                </div>
+                <div class="stat-card">
+                    <h3>{{fortunes.length || 0}}</h3>
+                    <p>Mensajes Disponibles</p>
+                </div>
+            </div>
+
+            <div class="top-fortunes">
+                <h3>🏆 Top 5 Mensajes Más Mostrados</h3>
+                <div ng-if="stats.top_fortunes && stats.top_fortunes.length > 0">
+                    <div ng-repeat="fortune in stats.top_fortunes" class="top-fortune-item">
+                        <span class="rank">{{$index + 1}}.</span>
+                        <span class="message">{{fortune.message}}</span>
+                        <span class="count">{{fortune.count}} veces</span>
+                    </div>
+                </div>
+                <p ng-if="!stats.top_fortunes || stats.top_fortunes.length === 0" class="no-data">
+                    No hay datos disponibles todavía
+                </p>
+            </div>
+        </div>
+
+        <!-- VISTA: GESTIONAR MENSAJES -->
+        <div ng-if="currentView === 'fortunes'" class="fortunes-view">
+            <h2>📝 Gestionar Mensajes de la Fortuna</h2>
+
+            <!-- Formulario para crear nuevo mensaje -->
+            <div class="create-fortune-form">
+                <h3>➕ Crear Nuevo Mensaje</h3>
+                <textarea ng-model="newFortune.message" 
+                          placeholder="Escribe el mensaje de la fortuna..." 
+                          rows="3"></textarea>
+                <div class="form-actions">
+                    <select ng-model="newFortune.language">
+                        <option value="es">Español</option>
+                        <option value="en">Inglés</option>
+                    </select>
+                    <button ng-click="createFortune()" class="btn-primary">Crear Mensaje</button>
+                </div>
+            </div>
+
+            <!-- Lista de mensajes existentes -->
+            <div class="fortunes-list">
+                <h3>📋 Mensajes Existentes ({{fortunes.length}})</h3>
+                
+                <div ng-if="fortunes.length === 0" class="no-data">
+                    No hay mensajes disponibles
+                </div>
+
+                <div ng-repeat="fortune in fortunes" class="fortune-item">
+                    
+                    <!-- Modo normal (visualización) -->
+                    <div ng-if="editingFortune.id !== fortune.id" class="fortune-display">
+                        <span class="fortune-id">#{{fortune.id}}</span>
+                        <p class="fortune-text">{{fortune.message}}</p>
+                        <span class="fortune-lang">{{fortune.language}}</span>
+                        <div class="fortune-actions">
+                            <button ng-click="startEdit(fortune)" class="btn-edit">✏️ Editar</button>
+                            <button ng-click="deleteFortune(fortune.id)" class="btn-delete">🗑️ Eliminar</button>
+                        </div>
+                    </div>
+
+                    <!-- Modo edición -->
+                    <div ng-if="editingFortune.id === fortune.id" class="fortune-edit">
+                        <textarea ng-model="editingFortune.message" rows="3"></textarea>
+                        <div class="edit-actions">
+                            <select ng-model="editingFortune.language">
+                                <option value="es">Español</option>
+                                <option value="en">Inglés</option>
+                            </select>
+                            <button ng-click="updateFortune()" class="btn-save">💾 Guardar</button>
+                            <button ng-click="cancelEdit()" class="btn-cancel">❌ Cancelar</button>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+<!-- VISTA: USUARIOS -->
+<div ng-if="currentView === 'users'" class="users-view">
+    <h2>👥 Gestión de Usuarios</h2>
+    
+    <div class="users-stats">
+        <div class="user-stat-mini">
+            <h3>{{users.length || 0}}</h3>
+            <p>Total Usuarios</p>
+        </div>
+        <div class="user-stat-mini">
+            <h3>{{getAdminCount()}}</h3>
+            <p>Administradores</p>
+        </div>
+        <div class="user-stat-mini">
+            <h3>{{getUserCount()}}</h3>
+            <p>Usuarios Normales</p>
+        </div>
+    </div>
+
+    <div class="users-table-container">
+        <table class="users-table">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Nombre</th>
+                    <th>Email</th>
+                    <th>Rol</th>
+                    <th>Registro</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr ng-repeat="user in users">
+                    <td>{{user.id}}</td>
+                    <td>{{user.name}}</td>
+                    <td>{{user.email}}</td>
+                    <td>
+                        <span class="role-badge" ng-class="{'role-admin': user.role === 'admin', 'role-user': user.role === 'usuario'}">
+                            {{user.role === 'admin' ? '👑 Admin' : '👤 Usuario'}}
+                        </span>
+                    </td>
+                    <td>{{user.created_at | date:'dd/MM/yyyy'}}</td>
+                    <td>
+                        <div class="user-actions-cell">
+                            <!-- No mostrar acciones si es el admin principal -->
+                            <span ng-if="user.email === 'admin@fortuna.com'" class="protected-badge">
+                                🔒 Protegido
+                            </span>
+                            
+                            <!-- Mostrar acciones para otros usuarios -->
+                            <div ng-if="user.email !== 'admin@fortuna.com'">
+                                <button ng-if="user.role === 'usuario'" 
+                                        ng-click="changeUserRole(user.id, 'admin')" 
+                                        class="btn-promote">
+                                    ⬆️ Hacer Admin
+                                </button>
+                                <button ng-if="user.role === 'admin'" 
+                                        ng-click="changeUserRole(user.id, 'usuario')" 
+                                        class="btn-demote">
+                                    ⬇️ Quitar Admin
+                                </button>
+                                <button ng-click="deleteUser(user.id)" 
+                                        class="btn-delete-user">
+                                    🗑️ Eliminar
+                                </button>
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<!-- VISTA: HISTORIAL GLOBAL -->
+<div ng-if="currentView === 'history'" class="history-view">
+    <h2>📜 Historial Global de Mensajes</h2>
+    
+    <!-- Información de paginación -->
+    <div class="pagination-info" ng-if="history.length > 0">
+        <p>Mostrando registros {{(currentPage - 1) * perPage + 1}} - {{Math.min(currentPage * perPage, totalRecords)}} de {{totalRecords}}</p>
+    </div>
+    
+    <div ng-if="history.length === 0" class="no-data">
+        No hay historial disponible todavía
+    </div>
+
+    <table ng-if="history.length > 0" class="history-table">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Usuario</th>
+                <th>Mensaje</th>
+                <th>Fecha/Hora</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr ng-repeat="item in history">
+                <td>{{item.id}}</td>
+                <td>{{item.user.name}}</td>
+                <td class="history-message">{{item.fortune.message}}</td>
+                <td>{{item.shown_at | date:'dd/MM/yyyy HH:mm'}}</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <!-- Controles de paginación -->
+    <div ng-if="history.length > 0" class="pagination-controls">
+        <button ng-click="prevPage()" 
+                ng-disabled="currentPage === 1"
+                class="btn-pagination">
+            ◀ Anterior
+        </button>
+        
+        <button ng-if="currentPage > 3" 
+                ng-click="goToPage(1)"
+                class="btn-page-number">
+            1
+        </button>
+        
+        <span ng-if="currentPage > 3" class="pagination-dots">...</span>
+        
+        <button ng-repeat="page in getPageNumbers()" 
+                ng-click="goToPage(page)"
+                ng-class="{'active': page === currentPage}"
+                class="btn-page-number">
+            {{page}}
+        </button>
+        
+        <span ng-if="currentPage < lastPage - 2" class="pagination-dots">...</span>
+        
+        <button ng-if="currentPage < lastPage - 2" 
+                ng-click="goToPage(lastPage)"
+                class="btn-page-number">
+            {{lastPage}}
+        </button>
+        
+        <button ng-click="nextPage()" 
+                ng-disabled="currentPage === lastPage"
+                class="btn-pagination">
+            Siguiente ▶
+        </button>
+    </div>
+</div>
+
+    </main>
+
+</div>

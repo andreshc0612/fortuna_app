@@ -20,6 +20,7 @@ class AuthController extends Controller
             'name'     => $request->name,
             'email'    => $request->email,
             'password' => Hash::make($request->password),
+            'role'     => 'usuario' // Por defecto es usuario
         ]);
 
         return response()->json([
@@ -42,6 +43,8 @@ class AuthController extends Controller
             return response()->json([
                 'success' => true,
                 'user_id' => $user->id,
+                'role'    => $user->role, // ← AGREGAMOS EL ROL
+                'name'    => $user->name,
                 'message' => 'Login exitoso'
             ]);
         }
@@ -49,6 +52,6 @@ class AuthController extends Controller
         return response()->json([
             'success' => false,
             'message' => 'Credenciales incorrectas'
-        ]);
+        ], 401);
     }
 }
